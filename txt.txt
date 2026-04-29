@@ -1,0 +1,41 @@
+npm init -y
+npm install express mysql2 bcrypt helmet express-rate-limit dotenv
+npm install express cors cookie-parser jsonwebtoken bcrypt
+
+
+CREATE DATABASE secure_demo;
+
+USE secure_demo;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) UNIQUE,
+  password_hash TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+A real attacker thinks:
+If one fails, try another syntax
+
+SELECT * FROM users 
+WHERE email='INPUT' AND password='INPUT'
+
+Break out of 'INPUT'
+Make condition always TRUE
+Remove the password check
+
+
+{
+  "email": "' OR 1=1-- ",
+  "password": "anything"
+}
+{
+  "email": "' OR 1=1#",
+  "password": "anything"
+}
+
+{
+  "email": "' OR 1=1 LIMIT 1-- ",
+  "password": "anything"
+}

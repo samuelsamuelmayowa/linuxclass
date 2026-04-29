@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!--
+  This tells the browser that we are using HTML5.
+  It helps the browser render the page correctly.
+-->
+
+<html lang="en">
+<!--
+  This is the root element of the whole webpage.
+  lang="en" means the main language of this page is English.
+-->
+
+<head>
+  <!--
+    The head section contains page settings and information
+    that do not usually appear directly on the screen.
+  -->
+
+  <meta charset="UTF-8" />
+  <!--
+    This tells the browser to use UTF-8 character encoding.
+    It helps display letters, symbols, and special characters properly.
+  -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--
+    This makes the page responsive on phones, tablets, and desktops.
+    width=device-width means match the device screen width.
+    initial-scale=1.0 means normal zoom level.
+  -->
+
+  <title>CodeBreak Episode 1 - Counter App</title>
+  <!--
+    This is the title of the page.
+    It appears on the browser tab.
+  -->
+
+  <style>
+    /* 
+      This is the CSS section.
+      CSS is used to style the webpage and make it look good.
+    */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    /*
+      * means "select every element on the page".
+      margin: 0 removes default outside spacing.
+      padding: 0 removes default inside spacing.
+      box-sizing: border-box makes width and height easier to control.
+      font-family sets the font style for the whole page.
+    */
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /*
+      body styles the whole webpage body.
+      background adds a dark gradient background.
+      color: white makes text white by default.
+      min-height: 100vh makes the page take the full height of the screen.
+      display: flex turns body into a flex container.
+      justify-content: center centers content horizontally.
+      align-items: center centers content vertically.
+    */
+
+    .container {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    /*
+      .container styles the main card holding our counter app.
+      background gives it a light transparent look.
+      padding adds space inside the box.
+      border-radius rounds the corners.
+      text-align: center centers the text inside.
+      width: 90% makes it responsive.
+      max-width: 400px prevents it from becoming too wide.
+      box-shadow adds a soft shadow.
+    */
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    /*
+      This styles the main heading.
+      margin-bottom adds space below the heading.
+      font-size makes the heading larger.
+    */
+
+    p {
+      margin-bottom: 20px;
+      color: #cbd5e1;
+    }
+
+    /*
+      This styles the paragraph below the heading.
+      margin-bottom adds spacing below it.
+      color changes the paragraph text to a lighter gray-blue.
+    */
+
+    #count {
+      font-size: 4rem;
+      font-weight: bold;
+      margin: 20px 0;
+      color: #38bdf8;
+    }
+
+    /*
+      #count styles the counter number display.
+      # means we are selecting an element by its id.
+      font-size: 4rem makes the number big.
+      font-weight: bold makes it thicker.
+      margin adds space above and below.
+      color makes the number blue.
+    */
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /*
+      .buttons styles the div that holds all the buttons.
+      display: flex places the buttons in a row.
+      gap adds spacing between buttons.
+      justify-content: center centers the buttons.
+      flex-wrap: wrap allows buttons move to a new line on small screens.
+    */
+
+    button {
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    /*
+      This styles all buttons.
+      border: none removes default border.
+      padding gives space inside the button.
+      border-radius rounds the corners.
+      cursor: pointer shows a hand when hovering.
+      font-size changes text size.
+      font-weight: bold makes the text thicker.
+      transition adds smooth animation.
+    */
+
+    .increase {
+      background: #22c55e;
+      color: white;
+    }
+
+    /*
+      .increase styles the increase button.
+      It gives it a green background and white text.
+    */
+
+    .decrease {
+      background: #ef4444;
+      color: white;
+    }
+
+    /*
+      .decrease styles the decrease button.
+      It gives it a red background and white text.
+    */
+
+    .reset {
+      background: #f59e0b;
+      color: white;
+    }
+
+    /*
+      .reset styles the reset button.
+      It gives it an orange background and white text.
+    */
+
+    button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    /*
+      button:hover adds an effect when the mouse is over a button.
+      transform: scale(1.05) makes the button slightly bigger.
+      opacity: 0.9 makes it slightly faded.
+    */
+  </style>
+</head>
+
+<body>
+  <!--
+    The body section contains everything that appears on the screen.
+  -->
+
+  <div class="container">
+   
+
+    <h1>Counter App</h1>
+ 
+
+    <p>Understanding HTML, CSS, and JavaScript</p>
+   
+    <div id="count">0</div>
+  
+
+    <div class="buttons">
+     
+
+      <button class="decrease" onclick="decreaseCount()">- Decrease</button>
+     
+
+      <button class="reset" onclick="resetCount()">Reset</button>
+     
+
+      <button class="increase" onclick="increaseCount()">+ Increase</button>
+    
+    </div>
+  </div>
+
+<script src="index.js"></script>
+</body>
+</html>
